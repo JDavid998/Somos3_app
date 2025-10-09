@@ -1,0 +1,67 @@
+<div class="bg-white rounded-md shadow p-3 hover:shadow-md transition border border-gray-200">
+  
+  <div class="mb-3">
+    <h3 class="font-medium text-black text-xs mb-1"><%= lead.full_name %></h3>
+    <p class="text-xs text-gray-500 truncate mb-1"><%= lead.email %></p>
+    <p class="text-xs text-gray-600 mb-1">
+      <%= image_tag "icons/mapa.png", class: "w-4 h-4 inline-block mr-1" %> <%= lead.building.name %>
+    </p>
+    <p class="text-xs text-gray-600 mb-1">
+      <%= image_tag "icons/informacion.svg", class: "w-4 h-4 inline-block mr-1" %> <%= lead.interested_plan.titleize %>
+    </p>
+    
+    
+    <% if lead.stage_scheduled? && lead.bookings.any? %>
+      <div class="bg-yellow-100 rounded px-2 py-1 mb-2">
+        <p class="text-xs text-yellow-800">
+          <%= image_tag "icons/calendario.png", class: "w-4 h-4 inline-block mr-1" %> <%= lead.bookings.last.full_scheduled_datetime %>
+        </p>
+      </div>
+    <% end %>
+    
+    <div class="flex items-center justify-between">
+      <span class="text-xs text-gray-400">
+        <%= time_ago_in_words(lead.created_at) %>
+      </span>
+      <% if lead.building.available? %>
+        <span class="text-xs text-green-600 font-semibold">✓</span>
+      <% else %>
+        <span class="text-xs text-orange-600 font-semibold">⏳</span>
+      <% end %>
+    </div>
+  </div>
+  
+  
+  <% if lead.is_customer? %>
+    <div class="bg-green-100 rounded px-2 py-1 mb-2">
+      <p class="text-xs text-green-800">✓ Cliente Activo</p>
+    </div>
+  <% end %>
+  
+
+  <div class="flex gap-2 mt-2 pt-2 border-t border-gray-200">
+    
+
+
+    <div class="flex-1">
+      <%= form_with model: lead, url: admin_lead_path(lead), method: :patch, 
+          local: false, 
+          class: "stage-update-form" do |f| %>
+        <%= f.select :stage, 
+            Lead.stages.keys.map { |s| [s.titleize, s] }, 
+            { selected: lead.stage },
+            class: "text-xs rounded border-yellow-500 w-full py-1 focus:border-yellow-500 focus:ring-yellow-500",
+            onchange: "this.form.requestSubmit()" %>
+      <% end %>
+    </div>
+    
+   
+    <div>
+      <%= link_to admin_lead_path(lead), 
+          class: "inline-flex items-center px-2 py-1 bg-yellow-500 text-white text-xs rounded hover:bg-yellow-600 transition",
+          title: "Ver detalles de #{lead.full_name}" do %>
+        <%= image_tag "icons/eye.svg", class: "w-4 h-4 mr-1" %>
+      <% end %>
+    </div>
+  </div>
+</div>

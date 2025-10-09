@@ -1,0 +1,12 @@
+<% if resource.errors.any? %>
+  <div id="error_explanation" data-turbo-cache="false" class="bg-black border border-yellow-500 rounded-md p-4 mb-4">
+    <h3 class="text-sm font-medium text-white mb-2">
+      <%= pluralize(resource.errors.count, "error") %> impidieron guardar:
+    </h3>
+    <ul class="text-sm text-yellow-500 list-disc list-inside space-y-1">
+      <% resource.errors.full_messages.each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>

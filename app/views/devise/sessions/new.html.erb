@@ -1,0 +1,45 @@
+<div class="h-screen relative overflow-hidden">
+  <%= image_tag("somos_banner_orb.jpg", class: "absolute inset-0 h-full w-full object-cover") %>
+  
+  <div class="absolute inset-0 bg-black/40"></div>
+  
+  <div class="relative z-10 h-full flex items-center justify-center px-4 sm:px-6 lg:px-8">
+    <div class="max-w-md w-full">
+      <div class="text-center mb-8">
+        <h2 class="text-3xl font-extrabold text-white">Iniciar Sesión</h2>
+        <p class="mt-2 text-sm text-yellow-500">Accede a tu cuenta de Somos Internet</p>
+      </div>
+
+      <div class="bg-white/70 shadow-xl rounded-lg p-8 border-2 border-yellow-500">
+        <%= form_for(resource, as: resource_name, url: session_path(resource_name), html: { class: "space-y-6" }) do |f| %>
+          <div>
+            <%= f.label :email, "Email", class: "block text-sm font-medium text-black" %>
+            <%= f.email_field :email, autofocus: true, autocomplete: "email", 
+                class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-yellow-500 focus:ring-yellow-500 px-3 py-2" %>
+          </div>
+
+          <div>
+            <%= f.label :password, "Contraseña", class: "block text-sm font-medium text-black" %>
+            <%= f.password_field :password, autocomplete: "current-password", 
+                class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-yellow-500 focus:ring-yellow-500 px-3 py-2" %>
+          </div>
+
+          <% if devise_mapping.rememberable? %>
+            <div class="flex items-center">
+              <%= f.check_box :remember_me, class: "h-4 w-4 text-yellow-500 focus:ring-yellow-500 border-gray-300 rounded" %>
+              <%= f.label :remember_me, "Recordarme", class: "ml-2 block text-sm text-black" %>
+            </div>
+          <% end %>
+
+          <div>
+            <%= f.submit "Iniciar Sesión", class: "w-full bg-black text-white py-3 px-4 rounded-md hover:bg-gray-800 font-semibold transition-colors" %>
+          </div>
+        <% end %>
+
+        <div class="mt-6 text-center">
+          <%= render "devise/shared/links" %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

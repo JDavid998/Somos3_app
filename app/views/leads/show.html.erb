@@ -1,0 +1,103 @@
+<div class="min-h-screen bg-black py-12 px-4 sm:px-6 lg:px-8">
+  <div class="max-w-2xl mx-auto">
+    <div class="bg-white shadow-2xl rounded-xl p-8 border-2 border-yellow-500">
+      <div class="text-center mb-8">
+        <div class="mx-auto w-16 h-16 bg-yellow-500 rounded-full flex items-center justify-center mb-4">
+          <svg class="w-8 h-8 text-black" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+          </svg>
+        </div>
+        <h1 class="text-3xl font-bold text-black mb-2">¡Registro Exitoso!</h1>
+        <p class="text-gray-600">Te has registrado correctamente en Somos Internet</p>
+      </div>
+      
+      <div class="bg-yellow-50 border-2 border-yellow-200 rounded-xl p-6 mb-6">
+        <h3 class="font-bold text-black mb-4 flex items-center">
+          <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/>
+          </svg>
+          Tus datos registrados:
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+          <div>
+            <p class="text-gray-600">Nombre</p>
+            <p class="font-semibold text-black"><%= @lead.full_name %></p>
+          </div>
+          <div>
+            <p class="text-gray-600">Email</p>
+            <p class="font-semibold text-black"><%= @lead.email %></p>
+          </div>
+          <div>
+            <p class="text-gray-600">Teléfono</p>
+            <p class="font-semibold text-black"><%= @lead.phone %></p>
+          </div>
+          <div>
+            <p class="text-gray-600">Plan de interés</p>
+            <p class="font-semibold text-black"><%= @lead.interested_plan.titleize %></p>
+          </div>
+        </div>
+        
+        <div class="mt-4 pt-4 border-t border-yellow-200">
+          <p class="text-gray-600">Edificio</p>
+          <p class="font-semibold text-black"><%= @lead.building.name %></p>
+          <p class="text-sm text-gray-500"><%= @lead.building.full_address %></p>
+        </div>
+
+        <div class="mt-4 pt-4 border-t border-yellow-200">
+          <p class="text-gray-600">Estado actual</p>
+          <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium 
+            <%= @lead.stage_new? ? 'bg-yellow-100 text-yellow-800' : '' %>
+            <%= @lead.stage_scheduled? ? 'bg-blue-100 text-blue-800' : '' %>
+            <%= @lead.stage_customer? ? 'bg-green-100 text-green-800' : '' %>
+            <%= @lead.stage_not_viable? ? 'bg-red-100 text-red-800' : '' %>
+            <%= @lead.stage_not_interested? ? 'bg-gray-100 text-gray-800' : '' %>">
+            <%= @lead.stage.titleize %>
+          </span>
+        </div>
+      </div>
+
+      <% if @lead.building.available? && @lead.can_book_installation? %>
+        <div class="bg-green-50 border-2 border-green-200 rounded-xl p-6 mb-6">
+          <h3 class="font-bold text-green-800 mb-3 flex items-center">
+            <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clip-rule="evenodd"/>
+            </svg>
+            ¡Servicio disponible!
+          </h3>
+          <p class="text-green-700 mb-4">Tu edificio tiene servicio disponible. Puedes programar tu instalación ahora mismo.</p>
+          <%= link_to new_lead_booking_path(@lead), 
+              class: "w-full flex items-center justify-center bg-black text-white px-6 py-3 rounded-lg hover:bg-gray-800 font-bold transition-colors" do %>
+            <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+            </svg>
+            Programar Instalación
+          <% end %>
+        </div>
+      <% else %>
+        <div class="bg-gray-50 border-2 border-gray-200 rounded-xl p-6 mb-6">
+          <h3 class="font-bold text-gray-800 mb-3 flex items-center">
+            <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"/>
+            </svg>
+            En desarrollo
+          </h3>
+          <p class="text-gray-700">El servicio aún no está disponible en tu edificio. Te contactaremos cuando esté listo.</p>
+        </div>
+      <% end %>
+
+      <div class="text-center space-y-3">
+        <%= link_to root_path, 
+            class: "block bg-yellow-500 text-black px-6 py-3 rounded-lg hover:bg-yellow-600 font-semibold transition-colors" do %>
+          <svg class="w-4 h-4 inline mr-2" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M9.707 14.707a1 1 0 01-1.414 0L3 9.414V13a1 1 0 11-2 0V7a1 1 0 011-1h6a1 1 0 110 2H4.414l5.293 5.293a1 1 0 010 1.414z" clip-rule="evenodd"/>
+          </svg>
+          Volver al inicio
+        <% end %>
+        
+        <p class="text-sm text-gray-500">
+          ¿Necesitas ayuda? Contacta a nuestro equipo de soporte.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>

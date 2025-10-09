@@ -1,0 +1,28 @@
+<div class="min-h-screen bg-black flex items-center justify-center px-4 sm:px-6 lg:px-8">
+  <div class="max-w-md w-full">
+    <div class="text-center mb-8">
+      <h2 class="text-3xl font-extrabold text-white">Recuperar Contraseña</h2>
+      <p class="mt-2 text-sm text-yellow-500">Te enviaremos instrucciones por email</p>
+    </div>
+
+    <div class="bg-white shadow-xl rounded-lg p-8 border-2 border-yellow-500">
+      <%= form_for(resource, as: resource_name, url: password_path(resource_name), html: { method: :post, class: "space-y-6" }) do |f| %>
+        <%= render "devise/shared/error_messages", resource: resource %>
+
+        <div>
+          <%= f.label :email, "Email", class: "block text-sm font-medium text-black" %>
+          <%= f.email_field :email, autofocus: true, autocomplete: "email", 
+              class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-yellow-500 focus:ring-yellow-500 px-3 py-2" %>
+        </div>
+
+        <div>
+          <%= f.submit "Enviar Instrucciones", class: "w-full bg-black text-white py-3 px-4 rounded-md hover:bg-gray-800 font-semibold transition-colors" %>
+        </div>
+      <% end %>
+
+      <div class="mt-6 text-center">
+        <%= render "devise/shared/links" %>
+      </div>
+    </div>
+  </div>
+</div>

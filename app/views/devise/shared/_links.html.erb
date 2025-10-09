@@ -1,0 +1,25 @@
+<div class="space-y-2">
+  <%- if controller_name != 'sessions' %>
+    <%= link_to "Iniciar Sesión", new_session_path(resource_name), class: "text-black hover:text-gray-800 font-medium" %>
+  <% end %>
+
+  <%- if devise_mapping.registerable? && controller_name != 'registrations' %>
+    <%= link_to "Registrarse", new_registration_path(resource_name), class: "text-black hover:text-gray-800 font-medium" %>
+  <% end %>
+
+  <%- if devise_mapping.recoverable? && controller_name != 'passwords' && controller_name != 'registrations' %>
+    <%= link_to "¿Olvidaste tu contraseña?", new_password_path(resource_name), class: "text-gray-600 hover:text-black text-sm" %>
+  <% end %>
+
+  <%- if devise_mapping.confirmable? && controller_name != 'confirmations' %>
+    <%= link_to "¿No recibiste las instrucciones de confirmación?", new_confirmation_path(resource_name), class: "text-gray-600 hover:text-black text-sm" %>
+  <% end %>
+
+  <%- if devise_mapping.lockable? && resource_class.unlock_strategy_enabled?(:email) && controller_name != 'unlocks' %>
+    <%= link_to "¿No recibiste las instrucciones de desbloqueo?", new_unlock_path(resource_name), class: "text-gray-600 hover:text-black text-sm" %>
+  <% end %>
+
+  <div class="mt-4 pt-4 border-t border-gray-300">
+    <%= link_to "Volver al inicio", root_path, class: "text-black hover:text-gray-800 font-medium" %>
+  </div>
+</div>

@@ -1,0 +1,160 @@
+<div class="min-h-screen bg-black">
+
+  <div class="bg-black border-b border-yellow-500">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      <div class="flex justify-between items-center">
+        <div class="flex items-center space-x-4">
+          <%= image_tag "logo_correo.png", alt: "Logo de Somos Internet", class: "h-10" %>
+          <h1 class=" font-bold text-yellow-500">Panel Administrativo</h1>
+        </div>
+        <div class="flex items-center space-x-4">
+          <%= link_to "Ver Leads", admin_leads_path, class: "text-yellow-500 hover:text-yellow-400 font-medium" %>
+          <%= button_to "Cerrar Sesión", destroy_user_session_path, method: :delete, 
+              class: "text-white hover:text-yellow-500 bg-transparent border-0 cursor-pointer font-medium",
+              data: { "turbo-method": :delete } %>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 mb-8">
+     
+      <div class="bg-yellow-500 rounded-lg p-4 border border-yellow-400">
+        <div class="flex items-center">
+          <div class="flex-shrink-0">
+            <%= image_tag "icons/reunion.svg", alt: "Reuniones", class: "h-8" %>
+          </div>
+          <div class="ml-4 w-0 flex-1">
+            <dl>
+              <dt class="text-sm font-medium text-black truncate">Total Leads</dt>
+              <dd class="text-2xl font-bold text-black"><%= @total_leads %></dd>
+            </dl>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-lg p-4 border-2 border-green-500">
+        <div class="flex items-center">
+          <div class="flex-shrink-0">
+            <%= image_tag "icons/verificado.svg", alt: "Verificado", class: "h-8" %>
+          </div>
+          <div class="ml-4 w-0 flex-1">
+            <dl>
+              <dt class="text-sm font-medium text-gray-600 truncate">Clientes Activos</dt>
+              <dd class="text-2xl font-bold text-green-600"><%= @total_customers %></dd>
+            </dl>
+          </div>
+        </div>
+      </div>
+
+
+      <div class="bg-yellow-500 rounded-lg p-4 border-2 border-black">
+        <div class="flex items-center">
+          <div class="flex-shrink-0">
+            <%= image_tag "icons/conversion.png", alt: "Gráfico", class: "h-8" %>
+          </div>
+          <div class="ml-4 w-0 flex-1">
+            <dl>
+              <dt class="text-sm font-medium text-gray-600 truncate">Tasa de Conversión</dt>
+              <dd class="text-2xl font-bold text-blue-600"><%= @conversion_rate %>%</dd>
+            </dl>
+          </div>
+        </div>
+      </div>
+
+     
+      <div class="bg-white rounded-lg p-4 border-2 border-yellow-500">
+        <div class="flex items-center">
+          <div class="flex-shrink-0">
+            <%= image_tag "icons/nuevo.png", alt: "Nuevo Lead", class: "h-8" %>
+          </div>
+          <div class="ml-4 w-0 flex-1">
+            <dl>
+              <dt class="text-sm font-medium text-gray-600 truncate">Nuevos Leads</dt>
+              <dd class="text-2xl font-bold text-yellow-600"><%= @leads_by_stage['new'] || 0 %></dd>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pipeline Overview -->
+    <div class="bg-white/5 rounded-xl p-6 border border-yellow-500/30 mb-8">
+      <h2 class="text-lg font-semibold text-white mb-4 flex items-center">
+        <%= image_tag "icons/grafica.png", alt: "grafica", class: "h-6 mr-2" %>
+        Pipeline de Leads
+      </h2>
+      <div class="grid grid-cols-5 gap-4">
+        <div class="text-center bg-yellow-500 rounded-lg p-3">
+          <div class="text-2xl font-bold text-black"><%= @leads_by_stage['new'] || 0 %></div>
+          <div class="text-xs text-black font-medium">Nuevos</div>
+        </div>
+        <div class="text-center bg-white border-2 border-red-500 rounded-lg p-3">
+          <div class="text-2xl font-bold text-red-600"><%= @leads_by_stage['not_viable'] || 0 %></div>
+          <div class="text-xs text-gray-600 font-medium">No Viables</div>
+        </div>
+        <div class="text-center bg-yellow-500 rounded-lg p-3">
+          <div class="text-2xl font-bold text-black"><%= @leads_by_stage['scheduled'] || 0 %></div>
+          <div class="text-xs text-black font-medium">Programados</div>
+        </div>
+        <div class="text-center bg-white border-2 border-gray-500 rounded-lg p-3">
+          <div class="text-2xl font-bold text-gray-600"><%= @leads_by_stage['not_interested'] || 0 %></div>
+          <div class="text-xs text-gray-600 font-medium">No Interesados</div>
+        </div>
+        <div class="text-center bg-yellow-500 rounded-lg p-3">
+          <div class="text-2xl font-bold text-black"><%= @leads_by_stage['customer'] || 0 %></div>
+          <div class="text-xs text-black font-medium">Clientes</div>
+        </div>
+      </div>
+    </div>
+
+
+   
+    <div class="bg-white/5 rounded-xl p-6 border border-yellow-500/30">
+      <div class="flex justify-between items-center mb-4">
+        <h2 class="text-lg font-semibold text-white flex items-center">
+          <%= image_tag "icons/calendario.png", alt: "Nuevo Lead", class: "h-6 mr-2" %>
+          Instalaciones Recientes
+        </h2>
+        <%= link_to "Ver todas", admin_leads_path(stage: 'scheduled'), class: "text-yellow-500 hover:text-yellow-400 text-sm font-medium" %>
+      </div>
+      
+      <% if @recent_bookings.any? %>
+        <div class="space-y-3 max-h-96 overflow-y-auto">
+          <% @recent_bookings.each do |booking| %>
+            <div class="bg-white rounded-md shadow p-3 border border-gray-200">
+              <div class="flex justify-between items-start">
+                <div class="flex-1">
+                  <h3 class="text-sm font-medium text-gray-900"><%= booking.lead.full_name %></h3>
+                  <p class="text-xs text-gray-500 truncate"><%= booking.lead.email %></p>
+                  <p class="text-xs text-gray-600 mt-1">
+                    <%= image_tag "icons/mapa.png", alt: "Ubicación", class: "h-4 inline-block mr-1" %> <%= booking.lead.building.name %>
+                  </p>
+                  <p class="text-xs text-gray-600">
+                    <%= image_tag "icons/calendario.png", alt: "Fecha", class: "h-4 inline-block mr-1" %> <%= booking.full_scheduled_datetime %>
+                  </p>
+                </div>
+                <div class="ml-4">
+                  <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium
+                    <%= booking.status_pending? ? 'bg-yellow-100 text-yellow-800' : '' %>
+                    <%= booking.status_confirmed? ? 'bg-green-100 text-green-800' : '' %>
+                    <%= booking.status_completed? ? 'bg-blue-100 text-blue-800' : '' %>
+                    <%= booking.status_cancelled? ? 'bg-red-100 text-red-800' : '' %>">
+                    <%= booking.status.titleize %>
+                  </span>
+                </div>
+              </div>
+            </div>
+          <% end %>
+        </div>
+      <% else %>
+        <div class="text-center py-8">
+          <span class="text-4xl text-gray-400 block mb-2">📅</span>
+          <p class="text-white text-sm">No hay instalaciones programadas</p>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>

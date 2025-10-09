@@ -1,0 +1,21 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  first_name: MyString
+  last_name: MyString
+  email: MyString
+  phone: MyString
+  building: one
+  stage: 1
+  interested_plan: MyString
+  created_at_stage: 2025-09-29 09:03:38
+
+two:
+  first_name: MyString
+  last_name: MyString
+  email: MyString
+  phone: MyString
+  building: two
+  stage: 1
+  interested_plan: MyString
+  created_at_stage: 2025-09-29 09:03:38

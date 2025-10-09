@@ -1,0 +1,207 @@
+<div class="min-h-screen bg-black">
+ 
+  <div class="bg-black border-b border-yellow-500">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      <div class="flex justify-between items-center">
+        <div>
+          <%= link_to "← Volver a Leads", admin_leads_path, class: "text-yellow-500 hover:text-yellow-400 font-medium mb-2 inline-block" %>
+          <h1 class="text-3xl font-bold text-white"><%= @lead.full_name %></h1>
+          <p class="text-sm text-yellow-500 mt-1">Gestión de Lead Individual</p>
+        </div>
+        <div class="text-right">
+          <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium
+            <%= @lead.stage_new? ? 'bg-yellow-500 text-black' : '' %>
+            <%= @lead.stage_not_viable? ? 'bg-white border-2 border-red-500 text-red-600' : '' %>
+            <%= @lead.stage_scheduled? ? 'bg-yellow-500 text-black' : '' %>
+            <%= @lead.stage_not_interested? ? 'bg-white border-2 border-gray-500 text-gray-600' : '' %>
+            <%= @lead.stage_customer? ? 'bg-yellow-500 text-black' : '' %>">
+            <%= @lead.stage.titleize %>
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+   
+    <div class="bg-white/5 rounded-xl p-6 border border-yellow-500/30 mb-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    
+        <div class="space-y-4">
+          <div>
+            <h3 class="text-lg font-semibold text-white mb-3 flex items-center">
+              <span class="text-yellow-500 mr-2">👤</span>
+              Información de Contacto
+            </h3>
+            <div class="space-y-2">
+              <p class="text-white"><span class="text-yellow-500">📧</span> <%= @lead.email %></p>
+              <p class="text-white"><span class="text-yellow-500">📱</span> <%= @lead.phone %></p>
+            </div>
+          </div>
+          
+          <div>
+            <h4 class="text-sm font-medium text-yellow-500 mb-2">Plan de Interés</h4>
+            <div class="bg-yellow-500 text-black px-3 py-2 rounded-lg text-sm font-medium inline-block">
+              <%= image_tag "icons/informacion.svg", class: "w-4 h-4 inline-block mr-1" %> <%= @lead.interested_plan.titleize %>
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          <div>
+            <h3 class="text-lg font-semibold text-white mb-3 flex items-center">
+              <span class="text-yellow-500 mr-2"><%= image_tag "icons/edificio.svg", class: "w-4 h-4 inline-block mr-1" %></span>
+              Edificio
+            </h3>
+            <div class="bg-white rounded-lg p-4">
+              <p class="font-medium text-gray-900"><%= @lead.building.name %></p>
+              <p class="text-sm text-gray-600 mb-2"><%= @lead.building.full_address %></p>
+              <% if @lead.building.available? %>
+                <span class="inline-flex items-center px-2 py-1 rounded text-xs font-medium bg-green-100 text-green-800">
+                  ✓ Servicio Disponible
+                </span>
+              <% else %>
+                <span class="inline-flex items-center px-2 py-1 rounded text-xs font-medium bg-yellow-100 text-yellow-800">
+                  ⏳ Servicio No Disponible
+                </span>
+              <% end %>
+            </div>
+          </div>
+
+          <div>
+            <h4 class="text-sm font-medium text-yellow-500 mb-2">Fechas</h4>
+            <div class="space-y-1 text-sm text-white">
+              <p><span class="text-yellow-500"><%= image_tag "icons/calendario.png", class: "w-4 h-4 inline-block mr-1" %> Creado:</span> <%= time_ago_in_words(@lead.created_at) %> ago</p>
+              <p><span class="text-yellow-500"><%= image_tag "icons/refrescar1.svg", class: "w-4 h-4 inline-block mr-1" %> Actualizado:</span> <%= time_ago_in_words(@lead.updated_at) %> ago</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+  
+      <div class="mt-6 pt-6 border-t border-yellow-500/30">
+        <h4 class="text-sm font-medium text-yellow-500 mb-3 flex items-center">
+          <span class="mr-2"><%= image_tag "icons/refrescar1.svg", class: "w-4 h-4 inline-block mr-1" %></span>
+          Cambiar Stage
+        </h4>
+        <p class="text-xs text-gray-300 mb-3">
+          * Al cambiar a "Customer" se creará automáticamente el registro de cliente
+        </p>
+        <%= form_with model: @lead, url: admin_lead_path(@lead), method: :patch, local: true, class: "flex gap-3" do |f| %>
+          <%= f.select :stage, 
+              Lead.stages.keys.map { |s| [s.titleize, s] }, 
+              { selected: @lead.stage },
+              class: "rounded-md border-yellow-500 bg-black text-white focus:border-yellow-400 focus:ring-yellow-400 flex-1" %>
+          <%= f.submit "Actualizar Stage", class: "bg-yellow-500 text-black px-4 py-2 rounded-md hover:bg-yellow-400 font-medium cursor-pointer" %>
+        <% end %>
+      </div>
+
+   
+      <% if @lead.is_customer? %>
+        <div class="mt-4 p-4 bg-green-500/20 border border-green-500/30 rounded-lg">
+          <p class="text-green-400 font-medium flex items-center">
+            <span class="mr-2">✓</span>
+            Cliente Activo desde <%= time_ago_in_words(@lead.customer.created_at) %> ago
+          </p>
+          <div class="mt-2 text-sm text-green-300">
+            <p><strong>Plan:</strong> <%= @lead.customer.plan.titleize %></p>
+            <p><strong>Precio mensual:</strong> $<%= number_with_delimiter(@lead.customer.monthly_fee) %></p>
+          </div>
+        </div>
+      <% end %>
+    </div>
+
+
+    <% if @lead.bookings.any? %>
+      <div class="bg-white/5 rounded-xl p-6 border border-yellow-500/30 mb-6">
+        <h2 class="text-lg font-semibold text-white mb-4 flex items-center">
+          <span class="text-yellow-500 mr-2"><%= image_tag "icons/calendario.png", class: "w-4 h-4 inline-block mr-1" %></span>
+          Instalaciones Programadas
+        </h2>
+        <div class="space-y-3">
+          <% @lead.bookings.each do |booking| %>
+            <div class="bg-white rounded-lg p-4 border border-gray-200">
+              <div class="flex justify-between items-start">
+                <div class="flex-1">
+                  <p class="font-medium text-gray-900 flex items-center mb-2">
+                    <span class="mr-2"><%= image_tag "icons/calendario.png", class: "w-4 h-4 inline-block mr-1" %></span>
+                    <%= booking.full_scheduled_datetime %>
+                  </p>
+                  <% if booking.notes.present? %>
+                    <p class="text-sm text-gray-600">
+                      <strong>Notas:</strong> <%= booking.notes %>
+                    </p>
+                  <% end %>
+                </div>
+                <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium ml-4
+                  <%= booking.status_pending? ? 'bg-yellow-100 text-yellow-800' : '' %>
+                  <%= booking.status_confirmed? ? 'bg-green-100 text-green-800' : '' %>
+                  <%= booking.status_completed? ? 'bg-blue-100 text-blue-800' : '' %>
+                  <%= booking.status_cancelled? ? 'bg-red-100 text-red-800' : '' %>">
+                  <%= booking.status.titleize %>
+                </span>
+              </div>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+
+    <!-- Notes Section -->
+    <div class="bg-white/5 rounded-xl p-6 border border-yellow-500/30">
+      <h2 class="text-lg font-semibold text-white mb-4 flex items-center">
+        <span class="text-yellow-500 mr-2">📝</span>
+        Notas y Seguimiento
+      </h2>
+      
+      <!-- Add Note Form -->
+      <%= form_with model: [:admin, @lead, Leadlog.new], local: true, class: "mb-6" do |f| %>
+        <%= f.text_area :content, 
+            placeholder: "Agregar una nota sobre este lead...",
+            rows: 3,
+            class: "w-full rounded-md border-yellow-500 bg-black text-white placeholder-gray-400 focus:border-yellow-400 focus:ring-yellow-400" %>
+        <%= f.submit "Agregar Nota", class: "mt-3 bg-yellow-500 text-black px-4 py-2 rounded-md hover:bg-yellow-400 font-medium cursor-pointer" %>
+      <% end %>
+
+      <!-- Notes List -->
+      <% if @leadlogs.any? %>
+        <div class="space-y-3 max-h-96 overflow-y-auto">
+          <% @leadlogs.each do |leadlog| %>
+            <div class="bg-white rounded-lg p-4 border-l-4 border-yellow-500">
+              <p class="text-gray-900 mb-2"><%= leadlog.content %></p>
+              <div class="flex items-center justify-between text-sm">
+                <div class="text-gray-600">
+                  <% if leadlog.user %>
+                    <span class="font-medium"><%= leadlog.user.email %></span>
+                  <% else %>
+                    <span class="font-medium">Sistema</span>
+                  <% end %>
+                </div>
+                <div class="text-gray-500">
+                  <%= time_ago_in_words(leadlog.created_at) %> ago
+                </div>
+              </div>
+              <% if leadlog.log_type.present? %>
+                <div class="mt-2">
+                  <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium
+                    <%= leadlog.log_type == 'system' ? 'bg-blue-100 text-blue-800' : '' %>
+                    <%= leadlog.log_type == 'email' ? 'bg-green-100 text-green-800' : '' %>
+                    <%= leadlog.log_type == 'call' ? 'bg-yellow-100 text-yellow-800' : '' %>
+                    <%= leadlog.log_type == 'meeting' ? 'bg-purple-100 text-purple-800' : '' %>
+                    <%= leadlog.log_type == 'status_change' ? 'bg-orange-100 text-orange-800' : '' %>">
+                    <%= leadlog.log_type.titleize %>
+                  </span>
+                </div>
+              <% end %>
+            </div>
+          <% end %>
+        </div>
+      <% else %>
+        <div class="text-center py-8">
+          <span class="text-4xl text-gray-400 block mb-2">📝</span>
+          <p class="text-white text-sm">No hay notas para este lead</p>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>

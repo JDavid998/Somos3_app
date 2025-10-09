@@ -1,0 +1,70 @@
+<div class="min-h-screen bg-black py-12 px-4 sm:px-6 lg:px-8">
+  <div class="max-w-2xl mx-auto">
+    <div class="text-center mb-8">
+      <h1 class="text-3xl font-extrabold text-white">Registra tu edificio</h1>
+      <p class="mt-2 text-sm text-yellow-500">Te notificaremos cuando Somos Internet esté disponible en tu zona</p>
+    </div>
+
+    <div class="bg-white shadow-xl rounded-lg p-6 border-2 border-yellow-500">
+      <%= form_with model: @building, local: true, class: "space-y-4" do |f| %>
+        <% if @building.errors.any? %>
+          <div class="bg-black border border-yellow-500 rounded-md p-4">
+            <h3 class="text-sm font-medium text-white">
+              <%= pluralize(@building.errors.count, "error") %> impidieron guardar el edificio:
+            </h3>
+            <ul class="mt-2 text-sm text-yellow-500 list-disc list-inside">
+              <% @building.errors.full_messages.each do |message| %>
+                <li><%= message %></li>
+              <% end %>
+            </ul>
+          </div>
+        <% end %>
+
+        <div>
+          <%= f.label :name, "Nombre del edificio", class: "block text-sm font-medium text-black" %>
+          <%= f.text_field :name, placeholder: "Ej: Edificio Central, Torre ABC", 
+              class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-yellow-500 focus:ring-yellow-500",
+              required: true %>
+        </div>
+
+        <div>
+          <%= f.label :address, "Dirección completa", class: "block text-sm font-medium text-black" %>
+          <%= f.text_field :address, placeholder: "Calle y número", 
+              class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-yellow-500 focus:ring-yellow-500",
+              required: true %>
+        </div>
+        
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <%= f.label :city, "Ciudad", class: "block text-sm font-medium text-black" %>
+            <%= f.text_field :city, placeholder: "Ciudad", 
+                class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-yellow-500 focus:ring-yellow-500",
+                required: true %>
+          </div>
+          
+          <div>
+            <%= f.label :state, "Estado", class: "block text-sm font-medium text-black" %>
+            <%= f.text_field :state, placeholder: "Estado", 
+                class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-yellow-500 focus:ring-yellow-500",
+                required: true %>
+          </div>
+        </div>
+
+        <div class="bg-yellow-500 border border-yellow-600 rounded-md p-4">
+          <p class="text-sm text-black">
+            <strong>Nota:</strong> Una vez registrado tu edificio, podrás registrarte como lead y te contactaremos cuando tengamos servicio disponible en tu zona.
+          </p>
+        </div>
+        
+        <div class="flex gap-4">
+          <%= link_to "Cancelar", search_path, class: "flex-1 text-center bg-white text-black py-2 px-4 rounded-md hover:bg-gray-100 border border-gray-300" %>
+          <%= f.submit "Registrar Edificio", class: "flex-1 bg-black text-white py-2 px-4 rounded-md hover:bg-gray-800 cursor-pointer font-semibold" %>
+        </div>
+      <% end %>
+    </div>
+
+    <div class="mt-6 text-center">
+      <%= link_to "← Volver a búsqueda", search_path, class: "text-yellow-500 hover:text-yellow-400" %>
+    </div>
+  </div>
+</div>
