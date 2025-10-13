@@ -1,34 +1,21 @@
 class BookingMailer < ApplicationMailer
-  # Subject can be set in your I18n file at config/locales/en.yml
-  # with the following lookup:
-  #
-  #   en.booking_mailer.booking_created.subject
-  #
-  def booking_created
-    @greeting = "Hi"
-
-    mail to: "to@example.org"
+  def booking_created(booking)
+    @booking = booking
+    @lead = booking.lead
+    @customer = @lead.customer || @lead  # Si no hay customer, usar lead
+    mail(
+      to: @lead.email,
+      subject: "Tu cita se agendo correctamente! - SOMOS internet"
+    )
   end
 
-  # Subject can be set in your I18n file at config/locales/en.yml
-  # with the following lookup:
-  #
-  #   en.booking_mailer.booking_confirmed.subject
-  #
-  def booking_confirmed
-    @greeting = "Hi"
-
-    mail to: "to@example.org"
-  end
-
-  # Subject can be set in your I18n file at config/locales/en.yml
-  # with the following lookup:
-  #
-  #   en.booking_mailer.booking_reminder.subject
-  #
-  def booking_reminder
-    @greeting = "Hi"
-
-    mail to: "to@example.org"
+  def booking_confirmed(booking)
+    @booking = booking
+    @lead = booking.lead
+    @customer = @lead.customer || @lead  # Si no hay customer, usar lead
+    mail(
+      to: @lead.email,
+      subject: "Confirmación de tu cita - SOMOS internet"
+    )
   end
 end

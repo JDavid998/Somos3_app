@@ -1,15 +1,18 @@
-# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
 
-one:
-  lead: one
-  scheduled_date: 2025-09-30
-  scheduled_time: 2025-09-30 08:30:19
-  status: 1
-  notes: MyText
+scheduled_booking:
+  lead: scheduled_lead
+  scheduled_date: <%= Date.tomorrow %>
+  scheduled_time: "10:00"
+  status: confirmed
 
-two:
-  lead: two
-  scheduled_date: 2025-09-30
-  scheduled_time: 2025-09-30 08:30:19
-  status: 1
-  notes: MyText
+future_booking:
+  lead: lead_for_available_building
+  scheduled_date: <%= Date.tomorrow + 1.day %>
+  scheduled_time: "14:00"
+  status: confirmed
+
+completed_booking:
+  lead: future_customer
+  scheduled_date: <%= Date.yesterday %>
+  scheduled_time: "09:00"
+  status: completed

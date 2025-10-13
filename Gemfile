@@ -55,12 +55,18 @@ end
 group :development do
   # Use console on exceptions pages [https://github.com/rails/web-console]
   gem "web-console"
+  gem "dotenv-rails"
 end
 
 group :test do
   # Use system testing [https://guides.rubyonrails.org/testing.html#system-testing]
   gem "capybara"
   gem "selenium-webdriver"
+  gem "webdrivers"
+  
+  # Minitest extensions (Hartl style)
+  gem "minitest", "~> 5.18"
+  gem "minitest-reporters", "~> 1.6"
 end
 
 gem "tailwindcss-rails", "~> 3.0", ">= 3.2.7"

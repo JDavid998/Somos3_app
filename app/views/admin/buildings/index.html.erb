@@ -1,0 +1,216 @@
+<div class="min-h-screen bg-black">
+  <div class="max-w-7xl mx-auto py-6 sm:px-6 lg:px-8">
+    <div class="px-4 py-6 sm:px-0">
+   
+      <div class="md:flex md:items-center md:justify-between mb-8">
+        <div class="flex-1 min-w-0">
+          <h1 class="text-3xl font-bold text-white">Gestión de Edificios</h1>
+
+        </div>
+        <div class="mt-4 flex md:mt-0 md:ml-4 space-x-3">
+          <%= link_to admin_root_path, class: "inline-flex items-center px-4 py-2 border border-yellow-500 rounded-md shadow-sm text-sm font-medium text-yellow-500 bg-gray-900 hover:bg-gray-800" do %>
+            <svg class="-ml-1 mr-2 h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+            </svg>
+            Dashboard
+          <% end %>
+          <%= link_to new_admin_building_path, class: "inline-flex items-center px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-black hover:bg-gray-800" do %>
+            <svg class="-ml-1 mr-2 h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/>
+            </svg>
+            Nuevo Edificio
+          <% end %>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+        <div class="bg-yellow-500 overflow-hidden shadow rounded-lg">
+          <div class="p-5">
+            <div class="flex items-center">
+              <div class="flex-shrink-0">
+                <div class="w-8 h-8 bg-yellow-500 rounded-md flex items-center justify-center">
+                  <%= image_tag "icons/verificado.png", class: "w-5 h-5", alt: "Edificios" %>
+                </div>
+              </div>
+              <div class="ml-5 w-0 flex-1">
+                <dl>
+                  <dt class="text-sm font-medium text-black truncate">Edificios Activos</dt>
+                  <dd class="text-lg font-medium text-black"><%= @enabled_buildings.count %></dd>
+                </dl>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white border-2 border-yellow-500 overflow-hidden shadow rounded-lg">
+          <div class="p-5">
+            <div class="flex items-center">
+              <div class="flex-shrink-0">
+                <div class="w-8 h-8 bg-yellow-500 rounded-md flex items-center justify-center">
+                  <%= image_tag "icons/informacion.svg", class: "w-5 h-5", alt: "Información" %>
+                </div>
+              </div>
+              <div class="ml-5 w-0 flex-1">
+                <dl>
+                  <dt class="text-sm font-medium text-black truncate">Pendientes Aprobación</dt>
+                  <dd class="text-lg font-medium text-black"><%= @pending_buildings.count %></dd>
+                </dl>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-yellow-500 border-yellow-500 overflow-hidden shadow rounded-lg">
+          <div class="p-5">
+            <div class="flex items-center">
+              <div class="flex-shrink-0">
+                <div class="w-8 h-8 bg-yellow-500 rounded-md flex items-center justify-center">
+                  <%= image_tag "icons/edificio.svg", class: "w-5 h-5", alt: "Edificios" %>
+                </div>
+              </div>
+              <div class="ml-5 w-0 flex-1">
+                <dl>
+                  <dt class="text-sm font-medium text-black truncate">Total Edificios</dt>
+                  <dd class="text-lg font-medium text-black"><%= @all_buildings.count %></dd>
+                </dl>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white border-2 border-yellow-500 overflow-hidden shadow rounded-lg">
+          <div class="p-5">
+            <div class="flex items-center">
+              <div class="flex-shrink-0">
+                <div class="w-8 h-8 bg-yellow-500 rounded-md flex items-center justify-center">
+                  <%= image_tag "icons/reunion.svg", class: "w-5 h-5", alt: "Reuniones" %>
+                </div>
+              </div>
+              <div class="ml-5 w-0 flex-1">
+                <dl>
+                  <dt class="text-sm font-medium text-black truncate">Total Leads</dt>
+                  <dd class="text-lg font-medium text-black"><%= Lead.count %></dd>
+                </dl>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      
+      <% if @pending_buildings.any? %>
+        <div class="bg-yellow-500 border-l-4 border-black p-4 mb-8">
+          <div class="flex">
+            <div class="flex-shrink-0">
+              <%= image_tag "icons/informacion.svg", class: "h-5 w-5 text-black", alt: "Información" %>
+            </div>
+            <div class="ml-3">
+              <h3 class="text-sm font-medium text-black">
+                Edificios Pendientes de Aprobación
+              </h3>
+              <div class="mt-2 text-sm text-black">
+                <p>Hay <%= @pending_buildings.count %> edificio(s) esperando revisión y aprobación.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white shadow overflow-hidden sm:rounded-md mb-8 border border-yellow-500">
+          <div class="px-4 py-5 sm:px-6">
+            <h3 class="text-lg leading-6 font-medium text-black">Solicitudes Pendientes</h3>
+            <p class="mt-1 max-w-2xl text-sm text-gray-700">Edificios registrados por usuarios que requieren aprobación</p>
+          </div>
+          <ul class="divide-y divide-gray-200">
+            <% @pending_buildings.each do |building| %>
+              <li>
+                <div class="px-4 py-4 flex items-center justify-between">
+                  <div class="flex items-center">
+                    <div class="flex-shrink-0 h-10 w-10">
+                      <div class="h-10 w-10 rounded-full bg-yellow-500 flex items-center justify-center">
+                        <%= image_tag "icons/edificio.svg", class: "h-6 w-6", alt: "Edificio" %>
+                      </div>
+                    </div>
+                    <div class="ml-4">
+                      <div class="text-sm font-medium text-black"><%= building.name %></div>
+                      <div class="text-sm text-gray-700"><%= building.full_address %></div>
+                      <div class="text-xs text-gray-600">Registrado: <%= building.created_at.strftime("%d/%m/%Y %H:%M") %></div>
+                    </div>
+                  </div>
+                  <div class="flex items-center space-x-2">
+                    <%= link_to admin_building_path(building), class: "text-yellow-500 hover:text-yellow-400 text-sm font-medium" do %>
+                      Ver detalles
+                    <% end %>
+                    <%= button_to "Aprobar", enable_admin_building_path(building), 
+                        method: :patch,
+                        class: "inline-flex items-center px-3 py-1.5 border border-transparent text-xs font-medium rounded-full shadow-sm text-white bg-black hover:bg-gray-800" %>
+                  </div>
+                </div>
+              </li>
+            <% end %>
+          </ul>
+        </div>
+      <% end %>
+
+    
+      <div class="bg-white shadow overflow-hidden sm:rounded-md border border-yellow-500">
+        <div class="px-4 py-5 sm:px-6">
+          <h3 class="text-lg leading-6 font-medium text-black">Edificios Activos</h3>
+          <p class="mt-1 max-w-2xl text-sm text-gray-700">Edificios habilitados para recibir solicitudes de servicio</p>
+        </div>
+        <% if @enabled_buildings.any? %>
+          <ul class="divide-y divide-gray-200">
+            <% @enabled_buildings.each do |building| %>
+              <li>
+                <div class="px-4 py-4 flex items-center justify-between">
+                  <div class="flex items-center">
+                    <div class="flex-shrink-0 h-10 w-10">
+                      <div class="h-10 w-10 rounded-full bg-yellow-500 flex items-center justify-center">
+                        <%= image_tag "icons/edificio.svg", class: "h-6 w-6", alt: "Edificio" %>
+                      </div>
+                    </div>
+                    <div class="ml-4">
+                      <div class="text-sm font-medium text-black"><%= building.name %></div>
+                      <div class="text-sm text-gray-700"><%= building.full_address %></div>
+                      <div class="text-xs text-gray-600">
+                        <%= building.leads.count %> leads | 
+                        <%= building.leads.joins(:bookings).count %> instalaciones
+                      </div>
+                    </div>
+                  </div>
+                  <div class="flex items-center space-x-2">
+                    <%= link_to admin_building_path(building), class: "text-yellow-500 hover:text-yellow-400 text-sm font-medium" do %>
+                      Ver detalles
+                    <% end %>
+                    <%= link_to edit_admin_building_path(building), class: "text-yellow-500 hover:text-yellow-400 text-sm font-medium" do %>
+                      Editar
+                    <% end %>
+                    <%= button_to "Deshabilitar", disable_admin_building_path(building), 
+                        method: :patch,
+                        data: { confirm: "¿Estás seguro? Esto deshabilitará el edificio para nuevas solicitudes." },
+                        class: "inline-flex items-center px-3 py-1.5 border border-transparent text-xs font-medium rounded-full shadow-sm text-black bg-yellow-500 hover:bg-yellow-600" %>
+                  </div>
+                </div>
+              </li>
+            <% end %>
+          </ul>
+        <% else %>
+          <div class="text-center py-12">
+            <svg class="mx-auto h-12 w-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+            </svg>
+            <h3 class="mt-2 text-sm font-medium text-black">No hay edificios activos</h3>
+            <p class="mt-1 text-sm text-gray-700">Comienza creando tu primer edificio.</p>
+            <div class="mt-6">
+              <%= link_to new_admin_building_path, class: "inline-flex items-center px-4 py-2 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-black hover:bg-gray-800" do %>
+                <svg class="-ml-1 mr-2 h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/>
+                </svg>
+                Nuevo Edificio
+              <% end %>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>

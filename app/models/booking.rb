@@ -2,8 +2,10 @@ class Booking < ApplicationRecord
   belongs_to :lead
 
   validates :scheduled_date, presence: true
-  validates :scheduled_date, comparison: { greater_than_or_equal_to: Date.current, message: "La fecha programada no puede ser en el pasado" },
+  validates :scheduled_date, comparison: { greater_than: Date.current, message: "La fecha programada debe ser a partir de mañana" },
             on: :create
+  validates :scheduled_time, presence: true
+  validate :scheduled_time_within_business_hours
 
   enum :status, {
     pending: 0,
@@ -12,7 +14,7 @@ class Booking < ApplicationRecord
     completed: 3
   }, prefix: :status, default: :pending
 
-  after_create :notify_lead_booking_created
+  after_create :send_booking_created_email
   after_update :notify_lead_booking_completed, if: :saved_change_to_status?
   after_update :update_lead_stage, if: :saved_change_to_status?
 
@@ -40,9 +42,25 @@ class Booking < ApplicationRecord
   end
 
   private
-
-  def notify_lead_booking_created
-    # BookingMailer.booking_created(lead, self).deliver_later
+  
+  def scheduled_time_within_business_hours
+    return unless scheduled_time
+    
+    time_hour = scheduled_time.hour
+    time_minute = scheduled_time.min
+    
+    # Convertir a minutos desde medianoche para facilitar comparación
+    scheduled_minutes = time_hour * 60 + time_minute
+    start_minutes = 8 * 60  # 8:00 AM
+    end_minutes = 17 * 60   # 5:00 PM
+    
+    if scheduled_minutes < start_minutes || scheduled_minutes > end_minutes
+      errors.add(:scheduled_time, "debe estar entre las 8:00 AM y 5:00 PM")
+    end
+  end
+  
+  def send_booking_created_email
+    BookingMailer.booking_created(self).deliver_now
   end
 
   def notify_lead_booking_completed

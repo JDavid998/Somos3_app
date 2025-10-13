@@ -4,7 +4,7 @@ class Admin::LeadsController < Admin::BaseController
     @leads = @leads.by_stage(params[:stage]) if params[:stage].present?
     @leads = @leads.recent
     
-    # For Kanban view
+    
     @leads_by_stage = {
       new: Lead.stage_new.includes(:building),
       not_viable: Lead.stage_not_viable.includes(:building),
@@ -22,11 +22,11 @@ class Admin::LeadsController < Admin::BaseController
   def update
     @lead = Lead.find(params[:id])
     
-    # Store previous stage
+    
     previous_stage = @lead.stage
     
     if @lead.update(lead_params)
-      # Auto-convert to customer if stage changed to customer and not already a customer
+     
       if @lead.stage_customer? && previous_stage != 'customer' && !@lead.is_customer?
         customer = Customer.create!(
           lead: @lead,
@@ -36,7 +36,7 @@ class Admin::LeadsController < Admin::BaseController
           status: :active
         )
         
-        # Log the automatic conversion
+        
         @lead.leadlogs.create!(
           user: current_user,
           content: "Lead convertido automáticamente a cliente. Plan: #{@lead.interested_plan}, Precio: #{customer.monthly_fee}",
@@ -48,7 +48,7 @@ class Admin::LeadsController < Admin::BaseController
         success_message = 'Lead actualizado exitosamente.'
       end
       
-      # Respond based on request format
+      
       respond_to do |format|
         format.html { redirect_to admin_lead_path(@lead), notice: success_message }
         format.turbo_stream { 
@@ -88,7 +88,7 @@ class Admin::LeadsController < Admin::BaseController
         status: :active
       )
       
-      # Log the conversion
+    
       @lead.leadlogs.create!(
         user: current_user,
         content: "Lead convertido a cliente. Plan: #{@lead.interested_plan}, Precio: #{customer.monthly_fee}",

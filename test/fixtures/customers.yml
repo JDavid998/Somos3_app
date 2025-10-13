@@ -1,15 +1,15 @@
 # Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
 
-one:
-  lead: one
-  plan: MyString
-  monthly_fee: 9.99
-  start_date: 2025-10-01
-  status: 1
+premium_customer:
+  lead: future_customer
+  plan: "Premium"
+  monthly_fee: 89.99
+  start_date: 2025-09-15
+  status: active
 
-two:
-  lead: two
-  plan: MyString
-  monthly_fee: 9.99
+basic_customer:
+  lead: scheduled_lead
+  plan: "Básico"
+  monthly_fee: 49.99
   start_date: 2025-10-01
-  status: 1
+  status: active

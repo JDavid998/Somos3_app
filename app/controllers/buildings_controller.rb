@@ -1,6 +1,6 @@
 class BuildingsController < ApplicationController
   def search
-    # Search for buildings where Somos internet is available
+    
     @building = nil
     @all_buildings = Building.where(available: true).limit(12) # Mostrar edificios disponibles
     
@@ -12,14 +12,14 @@ class BuildingsController < ApplicationController
       )
     end
     
-    # Si viene un building_id específico, mostrarlo directamente
+    
     if params[:building_id].present?
       @selected_building = Building.find_by(id: params[:building_id])
     end
   end
 
   def new
-    # Form to register a new building if not available yet
+    
     @building = Building.new
   end
 

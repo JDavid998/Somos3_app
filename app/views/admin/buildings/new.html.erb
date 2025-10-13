@@ -1,0 +1,116 @@
+<div class="min-h-screen bg-black py-12 px-4 sm:px-6 lg:px-8">
+  <div class="max-w-2xl mx-auto">
+    <div class="text-center mb-10">
+      <h1 class="text-4xl font-extrabold text-white mb-4">Crear Nuevo Edificio</h1>
+      <p class="text-lg text-gray-300">Agrega un edificio al sistema para habilitar solicitudes de servicio</p>
+    </div>
+
+    <div class="bg-white shadow-2xl rounded-xl p-8 border-2 border-yellow-500">
+      <%= form_with model: [:admin, @building], local: true, class: "space-y-6" do |f| %>
+        <% if @building.errors.any? %>
+          <div class="bg-red-50 border-2 border-red-200 rounded-lg p-4">
+            <div class="flex items-center mb-2">
+              <svg class="w-4 h-4 mr-2 text-red-600" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>
+              </svg>
+              <h3 class="text-sm font-bold text-red-800">
+                <%= pluralize(@building.errors.count, "error") %> impidieron guardar el edificio:
+              </h3>
+            </div>
+            <ul class="text-sm text-red-700 list-disc list-inside ml-6">
+              <% @building.errors.full_messages.each do |message| %>
+                <li><%= message %></li>
+              <% end %>
+            </ul>
+          </div>
+        <% end %>
+
+        <div>
+          <%= f.label :name, "Nombre del Edificio", class: "block text-sm font-bold text-black mb-2" %>
+          <%= f.text_field :name, 
+              placeholder: "Ej: Edificio Torre Central",
+              class: "w-full rounded-lg border-gray-300 shadow-sm focus:border-yellow-500 focus:ring-yellow-500 px-4 py-3 text-lg",
+              required: true %>
+          <p class="mt-2 text-sm text-gray-600">Nombre completo del edificio o complejo residencial</p>
+        </div>
+
+        <div>
+          <%= f.label :address, "Dirección", class: "block text-sm font-bold text-black mb-2" %>
+          <%= f.text_field :address, 
+              placeholder: "Ej: Calle 123 #45-67",
+              class: "w-full rounded-lg border-gray-300 shadow-sm focus:border-yellow-500 focus:ring-yellow-500 px-4 py-3 text-lg",
+              required: true %>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div>
+            <%= f.label :city, "Ciudad", class: "block text-sm font-bold text-black mb-2" %>
+            <%= f.text_field :city, 
+                placeholder: "Ej: Bogotá",
+                class: "w-full rounded-lg border-gray-300 shadow-sm focus:border-yellow-500 focus:ring-yellow-500 px-4 py-3 text-lg",
+                required: true %>
+          </div>
+
+          <div>
+            <%= f.label :state, "Departamento/Estado", class: "block text-sm font-bold text-black mb-2" %>
+            <%= f.text_field :state, 
+                placeholder: "Ej: Cundinamarca",
+                class: "w-full rounded-lg border-gray-300 shadow-sm focus:border-yellow-500 focus:ring-yellow-500 px-4 py-3 text-lg",
+                required: true %>
+          </div>
+        </div>
+
+        <div>
+          <%= f.label :zip_code, "Código Postal", class: "block text-sm font-bold text-black mb-2" %>
+          <%= f.text_field :zip_code, 
+              placeholder: "Ej: 110111",
+              class: "w-full rounded-lg border-gray-300 shadow-sm focus:border-yellow-500 focus:ring-yellow-500 px-4 py-3 text-lg" %>
+        </div>
+
+        <div class="flex items-center">
+          <%= f.check_box :available, checked: true, class: "h-4 w-4 text-yellow-500 focus:ring-yellow-500 border-gray-300 rounded" %>
+          <%= f.label :available, "Habilitar edificio inmediatamente", class: "ml-2 block text-sm text-black" %>
+          <p class="ml-6 text-xs text-gray-500">Si está marcado, el edificio estará disponible para recibir solicitudes inmediatamente</p>
+        </div>
+
+        <div class="bg-yellow-50 border-2 border-yellow-200 rounded-xl p-6">
+          <h4 class="text-lg font-bold text-black mb-4 flex items-center">
+            <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/>
+            </svg>
+            Información importante
+          </h4>
+          <ul class="text-black space-y-2">
+            <li class="flex items-start">
+              <svg class="w-4 h-4 mr-3 text-yellow-600 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+              </svg>
+              <span>Los edificios creados por administradores están habilitados por defecto</span>
+            </li>
+            <li class="flex items-start">
+              <svg class="w-4 h-4 mr-3 text-yellow-600 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+              </svg>
+              <span>Una vez creado, los usuarios podrán solicitar servicios para este edificio</span>
+            </li>
+            <li class="flex items-start">
+              <svg class="w-4 h-4 mr-3 text-yellow-600 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+              </svg>
+              <span>Puedes deshabilitar el edificio temporalmente desde la lista de edificios</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="flex gap-4">
+          <%= link_to "Cancelar", admin_buildings_path, class: "flex-1 text-center bg-gray-100 text-gray-700 py-4 px-6 rounded-lg hover:bg-gray-200 font-semibold transition-colors" %>
+          <%= f.submit "Crear Edificio", class: "flex-1 bg-black text-white py-4 px-6 rounded-lg hover:bg-gray-800 cursor-pointer font-bold text-lg transition-colors shadow-lg hover:shadow-xl" %>
+        </div>
+      <% end %>
+    </div>
+
+    <div class="mt-8 text-center">
+      <%= link_to "← Volver a Edificios", admin_buildings_path, class: "text-yellow-500 hover:text-yellow-400 font-medium" %>
+    </div>
+  </div>
+</div>

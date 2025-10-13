@@ -1,0 +1,86 @@
+<div class="min-h-screen bg-black py-12 px-4 sm:px-6 lg:px-8">
+  <div class="max-w-2xl mx-auto">
+    <div class="text-center mb-10">
+      
+      <h1 class="text-4xl font-extrabold text-white mb-4">Editar Edificio</h1>
+      <p class="text-lg text-gray-300">Actualiza la información del edificio</p>
+    </div>
+
+    <div class="bg-white shadow-2xl rounded-xl p-8 border-2 border-yellow-500">
+      <%= form_with model: [:admin, @building], local: true, class: "space-y-6" do |f| %>
+        <% if @building.errors.any? %>
+          <div class="bg-red-50 border-2 border-red-200 rounded-lg p-4">
+            <div class="flex items-center mb-2">
+              <svg class="w-4 h-4 mr-2 text-red-600" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>
+              </svg>
+              <h3 class="text-sm font-bold text-red-800">
+                <%= pluralize(@building.errors.count, "error") %> impidieron guardar el edificio:
+              </h3>
+            </div>
+            <ul class="text-sm text-red-700 list-disc list-inside ml-6">
+              <% @building.errors.full_messages.each do |message| %>
+                <li><%= message %></li>
+              <% end %>
+            </ul>
+          </div>
+        <% end %>
+
+        <div>
+          <%= f.label :name, "Nombre del Edificio", class: "block text-sm font-bold text-black mb-2" %>
+          <%= f.text_field :name, 
+              placeholder: "Ej: Edificio Torre Central",
+              class: "w-full rounded-lg border-gray-300 shadow-sm focus:border-yellow-500 focus:ring-yellow-500 px-4 py-3 text-lg",
+              required: true %>
+        </div>
+
+        <div>
+          <%= f.label :address, "Dirección", class: "block text-sm font-bold text-black mb-2" %>
+          <%= f.text_field :address, 
+              placeholder: "Ej: Calle 123 #45-67",
+              class: "w-full rounded-lg border-gray-300 shadow-sm focus:border-yellow-500 focus:ring-yellow-500 px-4 py-3 text-lg",
+              required: true %>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div>
+            <%= f.label :city, "Ciudad", class: "block text-sm font-bold text-black mb-2" %>
+            <%= f.text_field :city, 
+                placeholder: "Ej: Bogotá",
+                class: "w-full rounded-lg border-gray-300 shadow-sm focus:border-yellow-500 focus:ring-yellow-500 px-4 py-3 text-lg",
+                required: true %>
+          </div>
+
+          <div>
+            <%= f.label :state, "Departamento/Estado", class: "block text-sm font-bold text-black mb-2" %>
+            <%= f.text_field :state, 
+                placeholder: "Ej: Cundinamarca",
+                class: "w-full rounded-lg border-gray-300 shadow-sm focus:border-yellow-500 focus:ring-yellow-500 px-4 py-3 text-lg",
+                required: true %>
+          </div>
+        </div>
+
+        <div>
+          <%= f.label :zip_code, "Código Postal", class: "block text-sm font-bold text-black mb-2" %>
+          <%= f.text_field :zip_code, 
+              placeholder: "Ej: 110111",
+              class: "w-full rounded-lg border-gray-300 shadow-sm focus:border-yellow-500 focus:ring-yellow-500 px-4 py-3 text-lg" %>
+        </div>
+
+        <div class="flex items-center">
+          <%= f.check_box :available, class: "h-4 w-4 text-yellow-500 focus:ring-yellow-500 border-gray-300 rounded" %>
+          <%= f.label :available, "Edificio disponible para solicitudes", class: "ml-2 block text-sm text-black" %>
+        </div>
+
+        <div class="flex gap-4">
+          <%= link_to "Cancelar", admin_buildings_path, class: "flex-1 text-center bg-gray-100 text-gray-700 py-4 px-6 rounded-lg hover:bg-gray-200 font-semibold transition-colors" %>
+          <%= f.submit "Actualizar Edificio", class: "flex-1 bg-black text-white py-4 px-6 rounded-lg hover:bg-gray-800 cursor-pointer font-bold text-lg transition-colors shadow-lg hover:shadow-xl" %>
+        </div>
+      <% end %>
+    </div>
+
+    <div class="mt-8 text-center">
+      <%= link_to "← Volver a Edificios", admin_buildings_path, class: "text-yellow-500 hover:text-yellow-400 font-medium" %>
+    </div>
+  </div>
+</div>

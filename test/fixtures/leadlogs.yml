@@ -1,13 +1,13 @@
 # Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
 
-one:
-  lead: one
-  user: one
-  content: MyText
-  log_type: MyString
+search_log:
+  lead: lead_for_available_building
+  user: admin
+  content: "Lead realizó búsqueda de edificios disponibles"
+  log_type: "search"
 
-two:
-  lead: two
-  user: two
-  content: MyText
-  log_type: MyString
+registration_log:
+  lead: lead_new_building
+  user: admin  
+  content: "Lead registró nuevo edificio no disponible"
+  log_type: "registration"

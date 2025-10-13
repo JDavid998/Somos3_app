@@ -13,7 +13,7 @@
             <% end %>
             <%= button_to "Cerrar Sesión", destroy_user_session_path, method: :delete, class: "text-white hover:text-gray-300 bg-transparent border-0 cursor-pointer font-normal" %>
           <% else %>
-            <%= link_to "Iniciar Sesión", new_user_session_path, class: "bg-yellow-500 text-black px-4 py-2 rounded-md hover:bg-yellow-600 font-semibold" %>
+            <%= link_to "ADMIN", new_user_session_path, class: "bg-yellow-500 text-black px-4 py-2 rounded-md hover:bg-yellow-600 font-semibold" %>
           <% end %>
         </nav>
       </div>

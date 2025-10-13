@@ -10,13 +10,13 @@ puts "\n Creando usuarios..."
 # Usuario Admin
 admin = User.create!(
   email: 'admin@somos.com',
-  password: '4dm1v50m05',
-  password_confirmation: '4dm1v50m05',
+  password: '4dm1n50m05',
+  password_confirmation: '4dm1n50m05',
   admin: true,
   first_name: 'Admin',
   last_name: 'Somos'
 )
-puts "✓ Admin creado: #{admin.email} (password: 4dm1v50m05)"
+puts "✓ Admin creado: #{admin.email} (password: 4dm1n50m05)"
 
 puts "\nCreando edificios..."
 # Edificios con servicio disponible

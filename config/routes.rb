@@ -22,6 +22,13 @@ Rails.application.routes.draw do
   namespace :admin do
     root "dashboard#index"
     
+    resources :buildings, only: [:index, :show, :new, :create, :edit, :update, :destroy] do
+      member do
+        patch :enable
+        patch :disable
+      end
+    end
+    
     resources :leads, only: [:index, :show, :update] do
       member do
         patch :convert_to_customer

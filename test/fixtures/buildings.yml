@@ -1,21 +1,26 @@
-# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+# Buildings fixtures for testing
 
-one:
-  name: MyString
-  address: MyString
-  city: MyString
-  state: MyString
-  zip_code: MyString
-  available: false
-  latitude: 9.99
-  longitude: 9.99
+available_building:
+  name: "Edificio Torre Norte"
+  address: "Calle 80 #10-20"
+  city: "Bogotá"
+  state: "Cundinamarca"
+  zip_code: "110221"
+  available: true
 
-two:
-  name: MyString
-  address: MyString
-  city: MyString
-  state: MyString
-  zip_code: MyString
+unavailable_building:
+  name: "Edificio Sur"
+  address: "Calle 20 #15-30"
+  city: "Bogotá"
+  state: "Cundinamarca"
+  zip_code: "110111"
   available: false
-  latitude: 9.99
+
+test_building:
+  name: "Edificio Test"
+  address: "Carrera 15 #85-10"
+  city: "Bogotá"
+  state: "Cundinamarca"
+  zip_code: "110221"
+  available: true
   longitude: 9.99

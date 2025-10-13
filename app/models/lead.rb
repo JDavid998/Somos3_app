@@ -19,6 +19,7 @@ class Lead < ApplicationRecord
   }, prefix: :stage, default: :new  
 
   after_update :track_stage_change, if: :saved_change_to_stage?
+  after_update :send_stage_change_email, if: :saved_change_to_stage?
   after_create :initialize_stage_timestamp
 
   scope :by_stage, ->(stage) { where(stage: stage) }
@@ -48,10 +49,10 @@ class Lead < ApplicationRecord
         status: :active
       )
       
-      # Update lead stage if not already customer
+    
       update!(stage: :customer) unless stage_customer?
       
-      # Log the conversion if user provided
+    
       if user
         leadlogs.create!(
           user: user,
@@ -73,6 +74,9 @@ class Lead < ApplicationRecord
 
   private
 
+  def send_stage_change_email
+    LeadMailer.lead_stage_changed(self).deliver_now
+  end
   def initialize_stage_timestamp  
     update_column(:created_at_stage, created_at)
   end

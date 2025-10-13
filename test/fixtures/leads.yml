@@ -1,21 +1,38 @@
-# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+lead_for_available_building:
+  first_name: "Juan"
+  last_name: "Pérez"
+  email: "juan@test.com"
+  phone: "3001234567"
+  building: available_building
+  interested_plan: "básico"
+  stage: "new"
 
-one:
-  first_name: MyString
-  last_name: MyString
-  email: MyString
-  phone: MyString
-  building: one
-  stage: 1
-  interested_plan: MyString
-  created_at_stage: 2025-09-29 09:03:38
 
-two:
-  first_name: MyString
-  last_name: MyString
-  email: MyString
-  phone: MyString
-  building: two
-  stage: 1
-  interested_plan: MyString
-  created_at_stage: 2025-09-29 09:03:38
+future_customer:
+  first_name: "Maria"
+  last_name: "González"
+  email: "maria@test.com"
+  phone: "3007654321"
+  building: available_building
+  interested_plan: "premium"
+  stage: "customer"
+
+
+lead_new_building:
+  first_name: "Carlos"
+  last_name: "López"
+  email: "carlos@test.com"
+  phone: "3009876543"
+  building: unavailable_building
+  interested_plan: "estándar"
+  stage: "new"
+
+
+scheduled_lead:
+  first_name: "Ana"
+  last_name: "Martínez"
+  email: "ana@test.com"
+  phone: "3005551234"
+  building: test_building
+  interested_plan: "básico"
+  stage: "scheduled"

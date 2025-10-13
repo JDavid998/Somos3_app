@@ -1,5 +1,130 @@
-<h1>Lead#lead_stage_changed</h1>
-
-<p>
-  <%= @greeting %>, find me in app/views/lead_mailer/lead_stage_changed.html.erb
-</p>
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Actualización de tu solicitud - SOMOS Internet</title>
+  <style>
+    body { 
+      font-family: 'Arial', sans-serif; 
+      line-height: 1.6; 
+      margin: 0; 
+      padding: 0; 
+      background-color: #f5f5f5; 
+    }
+    .container { 
+      max-width: 600px; 
+      margin: 0 auto; 
+      background-color: white; 
+      border: 2px solid #fbbf24; 
+      border-radius: 8px; 
+      overflow: hidden; 
+    }
+    .header { 
+      background-color: #000000; 
+      color: white; 
+      padding: 30px; 
+      text-align: center;
+    }
+    .header h1 { 
+      margin: 0; 
+      font-size: 28px; 
+      color: #fbbf24; 
+    }
+    .content { 
+      padding: 30px; 
+    }
+    .status-box { 
+      background-color: #16a34a; 
+      color: white;
+      padding: 20px; 
+      border-radius: 8px;
+      margin: 20px 0; 
+      text-align: center;
+    }
+    .status-badge {
+      background-color: #fbbf24;
+      color: #000;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-weight: bold;
+      font-size: 16px;
+      display: inline-block;
+      margin: 10px 0;
+    }
+    .info-box { 
+      background-color: #fef3c7; 
+      padding: 15px; 
+      border-left: 4px solid #fbbf24; 
+      margin: 15px 0; 
+    }
+    .footer { 
+      background-color: #f9f9f9; 
+      padding: 20px; 
+      text-align: center; 
+      font-size: 14px; 
+      color: #666; 
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Actualización de Estado</h1>
+      <p>Tu proceso con Somos Internet ha sido actualizado</p>
+    </div>
+    
+    <div class="content">
+      <h2>Hola <%= @lead.first_name %>,</h2>
+      
+      <p>Tu solicitud de servicio de internet ha tenido una actualización.</p>
+      
+      <div class="status-box">
+        <h3>Nuevo Estado</h3>
+        <div class="status-badge"><%= @lead.stage.humanize %></div>
+      </div>
+      
+      <% if @lead.stage == 'scheduled' && @lead.bookings.any? %>
+        <% latest_booking = @lead.bookings.order(:scheduled_date, :scheduled_time).last %>
+        <div class="info-box">
+          <h4>Tu cita programada</h4>
+          <p><strong>Fecha:</strong> <%= latest_booking.scheduled_date.strftime("%A, %d de %B de %Y") %></p>
+          <% if latest_booking.scheduled_time.present? %>
+            <p><strong>Hora:</strong> <%= latest_booking.scheduled_time.strftime("%I:%M %p") %></p>
+          <% end %>
+        </div>
+      <% end %>
+      
+      <div class="info-box">
+        <h4>Resumen</h4>
+        <p><strong>Cliente:</strong> <%= @lead.first_name %> <%= @lead.last_name %></p>
+        <p><strong>Plan:</strong> <%= @lead.interested_plan.humanize %></p>
+        <% if @lead.building.present? %>
+          <p><strong>Ubicación:</strong> <%= @lead.building.name %></p>
+        <% end %>
+      </div>
+      
+      <h3>Qué significa esto</h3>
+      <% case @lead.stage %>
+      <% when 'scheduled' %>
+        <p>Hemos programado una visita técnica. Nuestro equipo se contactará contigo para coordinar los detalles.</p>
+      <% when 'customer' %>
+        <p>¡Felicidades! Tu solicitud ha sido aprobada. Bienvenido como cliente de SOMOS Internet.</p>
+      <% when 'not_viable' %>
+        <p>Lamentamos informar que no es posible brindar el servicio en tu ubicación actual.</p>
+      <% when 'not_interested' %>
+        <p>Hemos registrado que no deseas continuar con el proceso en este momento.</p>
+      <% else %>
+        <p>Tu solicitud está siendo procesada por nuestro equipo.</p>
+      <% end %>
+      
+      <p><strong>Contacto:</strong> +57 (300) 123-4567<br>
+         <strong>Email:</strong> contacto@somos-internet.com</p>
+    </div>
+    
+    <div class="footer">
+      <p><strong>SOMOS Internet</strong> - Conectando tu mundo</p>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,210 @@
+<div class="min-h-screen bg-black py-12 px-4 sm:px-6 lg:px-8">
+  <div class="max-w-4xl mx-auto">
+    <div class="bg-white shadow overflow-hidden sm:rounded-lg border border-yellow-500">
+      <div class="px-4 py-5 sm:px-6">
+        <div class="flex justify-between items-start">
+          <div>
+            <h3 class="text-lg leading-6 font-medium text-black"><%= @building.name %></h3>
+            <p class="mt-1 max-w-2xl text-sm text-gray-700"><%= @building.full_address %></p>
+          </div>
+          <div class="flex space-x-3">
+
+            <% if @building.available? %>
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800">
+                <svg class="-ml-0.5 mr-1.5 h-2 w-2 text-yellow-400" fill="currentColor" viewBox="0 0 8 8">
+                  <circle cx="4" cy="4" r="3"/>
+                </svg>
+                Activo
+              </span>
+            <% else %>
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-800">
+                <svg class="-ml-0.5 mr-1.5 h-2 w-2 text-gray-400" fill="currentColor" viewBox="0 0 8 8">
+                  <circle cx="4" cy="4" r="3"/>
+                </svg>
+                Inactivo
+              </span>
+            <% end %>
+          </div>
+        </div>
+      </div>
+      
+      <div class="border-t border-gray-300">
+        <dl>
+          <div class="bg-gray-50 px-4 py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
+            <dt class="text-sm font-medium text-gray-700">Nombre completo</dt>
+            <dd class="mt-1 text-sm text-black sm:mt-0 sm:col-span-2"><%= @building.name %></dd>
+          </div>
+          <div class="bg-white px-4 py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
+            <dt class="text-sm font-medium text-gray-700">Dirección</dt>
+            <dd class="mt-1 text-sm text-black sm:mt-0 sm:col-span-2"><%= @building.address %></dd>
+          </div>
+          <div class="bg-gray-50 px-4 py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
+            <dt class="text-sm font-medium text-gray-700">Ciudad</dt>
+            <dd class="mt-1 text-sm text-black sm:mt-0 sm:col-span-2"><%= @building.city %></dd>
+          </div>
+          <div class="bg-white px-4 py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
+            <dt class="text-sm font-medium text-gray-700">Estado/Departamento</dt>
+            <dd class="mt-1 text-sm text-black sm:mt-0 sm:col-span-2"><%= @building.state %></dd>
+          </div>
+          <% if @building.zip_code.present? %>
+            <div class="bg-gray-50 px-4 py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
+              <dt class="text-sm font-medium text-gray-700">Código postal</dt>
+              <dd class="mt-1 text-sm text-black sm:mt-0 sm:col-span-2"><%= @building.zip_code %></dd>
+            </div>
+          <% end %>
+          <div class="bg-white px-4 py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
+            <dt class="text-sm font-medium text-gray-700">Estado</dt>
+            <dd class="mt-1 text-sm text-black sm:mt-0 sm:col-span-2">
+              <%= @building.available? ? "Disponible para solicitudes" : "No disponible" %>
+            </dd>
+          </div>
+          <div class="bg-gray-50 px-4 py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
+            <dt class="text-sm font-medium text-gray-700">Fecha de registro</dt>
+            <dd class="mt-1 text-sm text-black sm:mt-0 sm:col-span-2">
+              <%= @building.created_at.strftime("%d de %B de %Y a las %H:%M") %>
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+
+    <!-- Estadísticas -->
+    <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="bg-white border border-yellow-500 overflow-hidden shadow rounded-lg">
+        <div class="p-5">
+          <div class="flex items-center">
+            <div class="flex-shrink-0">
+              <svg class="h-6 w-6 text-yellow-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m13.5-9a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z"/>
+              </svg>
+            </div>
+            <div class="ml-5 w-0 flex-1">
+              <dl>
+                <dt class="text-sm font-medium text-gray-700 truncate">Total Leads</dt>
+                <dd class="text-lg font-medium text-black"><%= @leads_count %></dd>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white border border-yellow-500 overflow-hidden shadow rounded-lg">
+        <div class="p-5">
+          <div class="flex items-center">
+            <div class="flex-shrink-0">
+              <svg class="h-6 w-6 text-yellow-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+            </div>
+            <div class="ml-5 w-0 flex-1">
+              <dl>
+                <dt class="text-sm font-medium text-gray-700 truncate">Instalaciones</dt>
+                <dd class="text-lg font-medium text-black"><%= @bookings_count %></dd>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white border border-yellow-500 overflow-hidden shadow rounded-lg">
+        <div class="p-5">
+          <div class="flex items-center">
+            <div class="flex-shrink-0">
+              <svg class="h-6 w-6 text-yellow-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+              </svg>
+            </div>
+            <div class="ml-5 w-0 flex-1">
+              <dl>
+                <dt class="text-sm font-medium text-gray-700 truncate">Tasa Conversión</dt>
+                <dd class="text-lg font-medium text-black">
+                  <%= @leads_count > 0 ? (@bookings_count.to_f / @leads_count * 100).round(1) : 0 %>%
+                </dd>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Leads recientes -->
+    <% if @leads.any? %>
+      <div class="mt-8 bg-white border border-yellow-500 shadow overflow-hidden sm:rounded-md">
+        <div class="px-4 py-5 sm:px-6">
+          <h3 class="text-lg leading-6 font-medium text-black">Leads Recientes</h3>
+          <p class="mt-1 max-w-2xl text-sm text-gray-700">Últimas 10 solicitudes de servicio para este edificio</p>
+        </div>
+        <ul class="divide-y divide-gray-200">
+          <% @leads.each do |lead| %>
+            <li>
+              <div class="px-4 py-4 flex items-center justify-between">
+                <div class="flex items-center">
+                  <div class="flex-shrink-0 h-10 w-10">
+                    <div class="h-10 w-10 rounded-full bg-yellow-500 flex items-center justify-center">
+                      <span class="text-sm font-medium text-black"><%= lead.first_name[0] %></span>
+                    </div>
+                  </div>
+                  <div class="ml-4">
+                    <div class="text-sm font-medium text-black"><%= lead.full_name %></div>
+                    <div class="text-sm text-gray-700"><%= lead.email %> • <%= lead.phone %></div>
+                    <div class="text-xs text-gray-600">
+                      <%= lead.created_at.strftime("%d/%m/%Y %H:%M") %> • 
+                      Plan: <%= lead.interested_plan.titleize %>
+                    </div>
+                  </div>
+                </div>
+                <div class="flex items-center space-x-2">
+                  <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full 
+                    <%= lead.stage == 'new' ? 'bg-yellow-100 text-yellow-800' : 
+                        lead.stage == 'not_viable' ? 'bg-red-100 text-red-800' : 
+                        lead.stage == 'scheduled' ? 'bg-blue-100 text-blue-800' : 
+                        'bg-green-100 text-green-800' %>">
+                    <%= lead.stage.humanize %>
+                  </span>
+                  <%= link_to admin_lead_path(lead), class: "text-yellow-500 hover:text-yellow-400 text-sm font-medium" do %>
+                    Ver
+                  <% end %>
+                </div>
+              </div>
+            </li>
+          <% end %>
+        </ul>
+        <% if @leads_count > 10 %>
+          <div class="bg-gray-50 px-4 py-3 text-center">
+            <p class="text-sm text-gray-700">
+              Mostrando 10 de <%= @leads_count %> leads totales para este edificio
+            </p>
+          </div>
+        <% end %>
+      </div>
+    <% end %>
+
+    <!-- Acciones -->
+    <div class="mt-8 flex justify-center space-x-4">
+      <%= link_to edit_admin_building_path(@building), class: "inline-flex items-center px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-black hover:bg-gray-800" do %>
+        <svg class="-ml-1 mr-2 h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+        </svg>
+        Editar
+      <% end %>
+
+      <% if @building.available? %>
+        <%= button_to "Deshabilitar", disable_admin_building_path(@building), 
+            method: :patch,
+            data: { confirm: "¿Estás seguro? Esto deshabilitará el edificio para nuevas solicitudes." },
+            class: "inline-flex items-center px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-black bg-yellow-500 hover:bg-yellow-600" %>
+      <% else %>
+        <%= button_to "Habilitar", enable_admin_building_path(@building), 
+            method: :patch,
+            class: "inline-flex items-center px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-black hover:bg-gray-800" %>
+      <% end %>
+
+      <%= link_to admin_buildings_path, class: "inline-flex items-center px-4 py-2 border border-gray-300 rounded-md shadow-sm bg-white text-sm font-medium text-gray-700 hover:bg-gray-50" do %>
+        <svg class="-ml-1 mr-2 h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+        </svg>
+        Volver a Edificios
+      <% end %>
+    </div>
+  </div>
+</div>

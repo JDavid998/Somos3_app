@@ -2,7 +2,7 @@ class LeadsController < ApplicationController
   before_action :set_building, only: [:new, :create]
   
   def new
-    # Form for lead to register interest in a building
+   
     @lead = @building.leads.build
   end
 
