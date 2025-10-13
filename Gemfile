@@ -65,7 +65,7 @@ group :test do
   gem "webdrivers"
   
   # Minitest extensions (Hartl style)
-  gem "minitest", "~> 5.18"
+  gem "minitest", "~> 5.26"
   gem "minitest-reporters", "~> 1.6"
 end
 
