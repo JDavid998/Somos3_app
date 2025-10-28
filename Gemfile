@@ -69,7 +69,7 @@ group :test do
   gem "minitest-reporters", "~> 1.6"
 end
 
-gem "tailwindcss-rails", "~> 3.0", ">= 3.2.7"
+gem "tailwindcss-rails", "~> 4.4"
 
 gem "sendgrid-ruby", "~> 6.7"
 
