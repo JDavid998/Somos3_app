@@ -164,7 +164,7 @@ GEM
     marcel (1.1.0)
     matrix (0.4.3)
     mini_mime (1.1.5)
-    minitest (5.25.5)
+    minitest (5.26.0)
     minitest-reporters (1.7.1)
       ansi
       builder
@@ -377,7 +377,7 @@ DEPENDENCIES
   importmap-rails
   jbuilder
   kamal
-  minitest (~> 5.18)
+  minitest (~> 5.26)
   minitest-reporters (~> 1.6)
   pg (~> 1.4)
   propshaft
